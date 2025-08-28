@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard · MyLearningPlatform</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <div class="platform">
+        <aside class="sidebar">
+            <h3>MyLearningPlatform</h3>
+            <a href="dashboard.html">🏠 Home</a>
+            <a href="courses.html">📚 Courses</a>
+            <a href="assignments.html">📝 Assignments</a>
+            <a href="profile.html">👤 Profile</a>
+            <hr style="border-color:#1f2937; margin:12px 0;">
+            <a href="login.html" id="logoutBtn">🚪 Logout</a>
+        </aside>
+
+        <main class="main">
+            <div class="header-row">
+                <h2>Overview</h2>
+                <div class="help">Logged in as: <strong id="userEmail">—</strong></div>
+            </div>
+
+            <div class="grid-3">
+                <div class="card">
+                    <div class="kpi" id="dashCoursesKpi">0</div>
+                    <div class="help">Available courses</div>
+                </div>
+                <div class="card">
+                    <div class="kpi" id="dashDoneKpi">0</div>
+                    <div class="help">Assignments done</div>
+                </div>
+                <div class="card">
+                    <div class="kpi" id="dashPendingKpi">0</div>
+                    <div class="help">Assignments pending</div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
