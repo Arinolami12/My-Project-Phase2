@@ -29,17 +29,20 @@ function initLogin() {
         if (!email || !password) return alert('Enter email and password.');
 
         try {
-            fetch('https://reqres.in/api/login', {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
+            const res = await fetch('https://reqres.in/api/users/login', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'x-api-key': 'reqres-free-v1'
+                },
                 body: JSON.stringify({ email, password })
             });
             const data = await res.json();
             if (!res.ok) throw new Error(data.error || 'Login failed');
 
-            localStorage.setItem('authToken', data.token);
+            localStorage.setItem('token', data.token);
             localStorage.setItem('userEmail', email);
-            location.href = 'profile.html';
+            location.href = 'dashboard.html';
         } catch (e) {
             alert(e.message);
             console.error(e);
@@ -59,16 +62,19 @@ function initSignup() {
         if (pass !== confirm) return alert('Passwords do not match.');
 
         try {
-            const res = await fetch('https://reqres.in/api/register', {
+            const res = await fetch('https://reqres.in/api/users/register', {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                headers: {
+                    'Content-Type': 'application/json',
+                    'x-api-key': 'reqres-free-v1'
+                },
                 body: JSON.stringify({ email, password: pass })
             });
             const data = await res.json();
             if (!res.ok) throw new Error(data.error || 'Signup failed');
 
             alert('Account created! Please login.');
-            location.href = 'login.html';
+            location.href = 'dashboard.html';
         } catch (e) {
             alert(e.message);
             console.error(e);
@@ -104,9 +110,14 @@ async function initDashboard() {
         const completed = todos.filter(t => t.completed).length;
         setText('dashDoneKpi', completed);
         setText('dashPendingKpi', todos.length - completed);
+        setText('dashProgressKpi', ((completed / todos.length) * 100).toFixed(0) + '%');
+        setText(dashGradeKpi, (completed >= 15 ? 'A' : completed >= 10 ? 'B' : completed >= 5 ? 'C' : 'D'));
+        setText('dashNewKpi', todos.filter(t => !t.completed).length);
     } catch (e) {
         console.error(e);
+
     }
+
 
     // logout
     $('#logoutBtn').addEventListener('click', () => {

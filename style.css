@@ -237,15 +237,42 @@ a:hover {
     margin-bottom: 14px;
 }
 
-.grid-3 {
+.kpi-section {
     display: grid;
-    gap: 16px;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    grid-template-columns: repeat(2, 1fr);
+    /* 2 per row */
+    padding: 20px;
 }
 
-.card .kpi {
+.kpi-card {
+    display: block;
+    /* Make the entire card clickable */
+    background: gray;
+    color: white;
+    border-radius: 10px;
+    padding: 30px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    /* Remove underline from links */
+    transition: transform 0.2s ease, background-color 0.3s ease;
+}
+
+.kpi-card span {
+    display: block;
     font-size: 28px;
-    font-weight: 800;
+    margin-top: 10px;
+}
+
+.kpi-card:hover {
+    background-color: skyblue;
+    transform: scale(1.05);
+    /* Slight lift on hover */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    /* Add shadow on hover */
 }
 
 
